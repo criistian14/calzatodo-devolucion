@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#C41E0E">
+  <meta name="description" content="Formulario de devolución de dinero — Calzatodo S.A.">
+  <title>Devolución de Dinero — Calzatodo</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- ══ TOP BAR ══ -->
+  <header class="topbar" role="banner">
+    <div class="brand">
+      <img src="assets/logo-calzatodo.svg" alt="Calzatodo" class="brand-logo" width="130" height="26">
+    </div>
+    <div class="secure-tag" aria-label="Formulario seguro y cifrado">
+      <span class="secure-dot" aria-hidden="true"></span>
+      Formulario seguro
+    </div>
+  </header>
+
+  <!-- ══ PROGRESS BAR ══ -->
+  <div class="progress-bar" role="progressbar" aria-valuenow="1" aria-valuemin="1" aria-valuemax="3" aria-label="Progreso del formulario">
+    <div class="progress-fill" id="progress-fill"></div>
+  </div>
+
+  <!-- ══ MAIN ══ -->
+  <main class="page" role="main" id="main-content">
+
+    <!-- ════ PASO 1: PEDIDO + MOTIVO + RESOLUCIÓN ════ -->
+    <section class="step-panel active" id="panel-1" aria-labelledby="title-1">
+
+      <div class="page-header">
+        <h1 class="pg-title" id="title-1">Devolución<br>de dinero</h1>
+        <p class="pg-sub">Revisa los datos de tu compra y cuéntanos qué pasó.</p>
+      </div>
+
+      <!-- Steps -->
+      <nav class="steps" aria-label="Progreso">
+        <div class="st active" aria-current="step">
+          <div class="st-c">1</div>
+          <span class="st-l">Pedido y<br>motivo</span>
+        </div>
+        <div class="st">
+          <div class="st-c">2</div>
+          <span class="st-l">Datos y<br>documentos</span>
+        </div>
+        <div class="st">
+          <div class="st-c">3</div>
+          <span class="st-l">Confirmar<br>y enviar</span>
+        </div>
+      </nav>
+
+      <!-- Pedido pre-llenado -->
+      <div class="card">
+        <h2 class="card-hd">
+          <span class="card-hd-icon blue" aria-hidden="true">
+            <img src="assets/icon-doc.svg" alt="" width="13" height="13">
+          </span>
+          Datos del pedido
+          <span class="tag-ok" aria-label="Pre-llenado automáticamente">
+            <img src="assets/icon-check-green.svg" alt="" width="8" height="8">
+            Pre-llenado
+          </span>
+        </h2>
+        <div class="pedido-box">
+          <div class="pedido-hdr">
+            <span>Número de pedido</span>
+            <strong id="pedido-num">10737128 — VTEX</strong>
+          </div>
+          <div class="pedido-grid">
+            <div class="pf"><label>Fecha compra</label><span id="fecha-compra">05 feb 2026</span></div>
+            <div class="pf"><label>Fecha entrega</label><span id="fecha-entrega">10 feb 2026</span></div>
+            <div class="pf"><label>Canal</label><span id="canal">Tienda online (VTEX)</span></div>
+            <div class="pf"><label>Estado</label><span id="estado-pedido" class="estado-ok">Entregado ✓</span></div>
+          </div>
+          <div class="pedido-prod">
+            <div class="prod-info">
+              <p class="prod-name" id="prod-nombre">Throwing Obama 24b Negro</p>
+              <p class="prod-det" id="prod-detalle">Talla 37 · 1 unidad · Cali 17</p>
+            </div>
+            <span class="prod-val" id="prod-valor">$181.930</span>
+          </div>
+        </div>
+        <p class="field-hint">¿No es tu pedido? <button class="link-btn" id="btn-otro-pedido" type="button">Buscar otro pedido</button></p>
+      </div>
+
+      <!-- Motivo -->
+      <div class="card">
+        <h2 class="card-hd">
+          <span class="card-hd-icon red" aria-hidden="true">
+            <img src="assets/icon-alert.svg" alt="" width="13" height="13">
+          </span>
+          ¿Por qué solicitas la devolución?
+        </h2>
+        <div class="motivos-grid" role="radiogroup" aria-label="Motivo de devolución">
+          <button class="mot-btn sel" data-motivo="no-disponible" type="button" role="radio" aria-checked="true">
+            <img src="assets/motivo-no-disponible.svg" class="mot-img" alt="" width="36" height="36">
+            <span class="mot-txt">Producto no disponible</span>
+          </button>
+          <button class="mot-btn" data-motivo="mal-estado" type="button" role="radio" aria-checked="false">
+            <img src="assets/motivo-danado.svg" class="mot-img" alt="" width="36" height="36">
+            <span class="mot-txt">Llegó en mal estado o defectuoso</span>
+          </button>
+          <button class="mot-btn" data-motivo="retracto" type="button" role="radio" aria-checked="false">
+            <img src="assets/motivo-retracto.svg" class="mot-img" alt="" width="36" height="36">
+            <span class="mot-txt">Derecho de retracto (5 días hábiles)</span>
+          </button>
+          <button class="mot-btn" data-motivo="otro" type="button" role="radio" aria-checked="false">
+            <img src="assets/motivo-otro.svg" class="mot-img" alt="" width="36" height="36">
+            <span class="mot-txt">Otro motivo</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Resolución -->
+      <div class="card">
+        <h2 class="card-hd">
+          <span class="card-hd-icon green" aria-hidden="true">
+            <img src="assets/icon-check.svg" alt="" width="13" height="13">
+          </span>
+          ¿Qué quieres que hagamos?
+        </h2>
+        <div class="resol-grid" role="radiogroup" aria-label="Tipo de resolución deseada">
+          <button class="resol-btn sel" data-resol="dinero" type="button" role="radio" aria-checked="true">
+            <img src="assets/resol-dinero.svg" class="resol-img" alt="" width="40" height="40">
+            <span class="resol-lbl">Devolución de dinero</span>
+            <span class="resol-sub">A tu cuenta bancaria</span>
+          </button>
+          <button class="resol-btn" data-resol="bono" type="button" role="radio" aria-checked="false">
+            <img src="assets/resol-bono.svg" class="resol-img" alt="" width="40" height="40">
+            <span class="resol-lbl">Cambio por Bono</span>
+            <span class="resol-sub">+20% descuento<br><em>Aplica T&amp;C</em></span>
+          </button>
+          <button class="resol-btn" data-resol="cambio" type="button" role="radio" aria-checked="false">
+            <img src="assets/resol-cambio.svg" class="resol-img" alt="" width="40" height="40">
+            <span class="resol-lbl">Cambio por Referencia</span>
+            <span class="resol-sub">Un asesor te ayuda</span>
+          </button>
+        </div>
+        <p class="field-hint amber" id="resol-hint">💡 La devolución de dinero toma hasta 5 días hábiles.</p>
+      </div>
+
+      <button class="btn-primary" id="btn-paso2" type="button">
+        Continuar
+        <img src="assets/icon-arrow-right.svg" alt="" width="16" height="16" aria-hidden="true">
+      </button>
+    </section>
+
+    <!-- ════ PASO 2: DATOS Y DOCUMENTOS ════ -->
+    <section class="step-panel" id="panel-2" aria-labelledby="title-2">
+
+      <div class="page-header">
+        <p class="pg-eyebrow">Paso 2 de 3</p>
+        <h1 class="pg-title" id="title-2">Datos y<br>documentos</h1>
+        <p class="pg-sub" id="p2-subtitle">Necesitamos tus datos para procesar el reembolso.</p>
+      </div>
+
+      <nav class="steps" aria-label="Progreso">
+        <div class="st done">
+          <div class="st-c" aria-label="Completado">
+            <img src="assets/icon-check-white.svg" alt="✓" width="10" height="10">
+          </div>
+          <span class="st-l">Pedido y<br>motivo</span>
+        </div>
+        <div class="st active" aria-current="step">
+          <div class="st-c">2</div>
+          <span class="st-l">Datos y<br>documentos</span>
+        </div>
+        <div class="st">
+          <div class="st-c">3</div>
+          <span class="st-l">Confirmar<br>y enviar</span>
+        </div>
+      </nav>
+
+      <!-- SECCIÓN A: Devolución de dinero -->
+      <div id="seccion-dinero">
+
+        <!-- Medio de pago -->
+        <div class="card" id="card-medio-pago">
+          <h2 class="card-hd">
+            <span class="card-hd-icon red" aria-hidden="true">
+              <img src="assets/icon-doc.svg" alt="" width="13" height="13">
+            </span>
+            ¿Cómo pagaste tu pedido?
+          </h2>
+          <div class="medios-grid" role="radiogroup" aria-label="Medio de pago utilizado">
+            <button class="medio-btn" data-medio="nequi" type="button" role="radio" aria-checked="false">
+              <img src="assets/medio-nequi.svg" class="medio-img" alt="Nequi" width="36" height="36">
+              <span class="medio-lbl">Nequi</span>
+            </button>
+            <button class="medio-btn sel" data-medio="pse" type="button" role="radio" aria-checked="true">
+              <img src="assets/medio-pse.svg" class="medio-img" alt="PSE" width="36" height="36">
+              <span class="medio-lbl">PSE</span>
+            </button>
+            <button class="medio-btn" data-medio="tarjeta" type="button" role="radio" aria-checked="false">
+              <img src="assets/medio-tarjeta.svg" class="medio-img" alt="Tarjeta crédito" width="36" height="36">
+              <span class="medio-lbl">Tarjeta</span>
+            </button>
+            <button class="medio-btn" data-medio="addi" type="button" role="radio" aria-checked="false">
+              <img src="assets/medio-addi.svg" class="medio-img" alt="Addi" width="36" height="36">
+              <span class="medio-lbl">Addi</span>
+            </button>
+            <button class="medio-btn" data-medio="wompi" type="button" role="radio" aria-checked="false">
+              <img src="assets/medio-wompi.svg" class="medio-img" alt="Wompi" width="36" height="36">
+              <span class="medio-lbl">Wompi</span>
+            </button>
+          </div>
+
+          <!-- Aviso tarjeta crédito -->
+          <div class="aviso-tarjeta hidden" id="aviso-tarjeta" role="note">
+            <img src="assets/icon-info.svg" alt="" width="16" height="16" aria-hidden="true">
+            <p>Tu compra fue realizada con tarjeta de crédito. <strong>Gestionaremos la reversión directamente a tu tarjeta</strong>, sin necesidad de datos bancarios adicionales. Tiempo estimado: 5 a 10 días hábiles según tu banco emisor.</p>
+          </div>
+
+          <!-- Datos bancarios -->
+          <div class="banco-box" id="banco-box" aria-live="polite">
+            <h3 class="banco-title">
+              <img src="assets/icon-bank.svg" alt="" width="14" height="14" aria-hidden="true">
+              Datos bancarios para el reembolso
+            </h3>
+            <div class="field-row">
+              <div class="field-group">
+                <label class="field-label" for="sel-banco">Banco <span class="req" aria-label="requerido">*</span></label>
+                <select class="field-input" id="sel-banco" required aria-required="true">
+                  <option value="">Seleccionar banco</option>
+                  <option value="bancolombia">Bancolombia</option>
+                  <option value="davivienda">Davivienda</option>
+                  <option value="bogota">Banco de Bogotá</option>
+                  <option value="bbva">BBVA</option>
+                  <option value="nequi">Nequi</option>
+                  <option value="daviplata">Daviplata</option>
+                  <option value="colpatria">Scotiabank Colpatria</option>
+                  <option value="popular">Banco Popular</option>
+                  <option value="occidente">Banco de Occidente</option>
+                  <option value="otro">Otro</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="sel-tipo-cuenta">Tipo de cuenta <span class="req">*</span></label>
+                <select class="field-input" id="sel-tipo-cuenta" required>
+                  <option value="ahorros">Ahorros</option>
+                  <option value="corriente">Corriente</option>
+                </select>
+              </div>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="inp-cuenta">Número de cuenta <span class="req">*</span></label>
+              <input class="field-input" id="inp-cuenta" type="number" placeholder="Sin puntos ni espacios" autocomplete="off" inputmode="numeric" required aria-required="true">
+              <p class="field-hint">El titular debe ser la misma persona que realizó la compra.</p>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="inp-cuenta-confirm">Confirmar número de cuenta <span class="req">*</span></label>
+              <input class="field-input" id="inp-cuenta-confirm" type="number" placeholder="Repite el número" autocomplete="off" inputmode="numeric" required>
+              <p class="field-hint" id="hint-cuenta-confirm" aria-live="polite"></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Certificado bancario -->
+        <div class="card" id="card-docs">
+          <h2 class="card-hd">
+            <span class="card-hd-icon blue" aria-hidden="true">
+              <img src="assets/icon-camera.svg" alt="" width="14" height="14">
+            </span>
+            Certificado bancario
+          </h2>
+          <div class="fotos-info" role="note">
+            <img src="assets/icon-camera.svg" alt="" width="20" height="20" aria-hidden="true">
+            <span>Adjunta tu <strong>certificado bancario o toma una foto</strong> del documento. Solo necesitamos 1 imagen con tu nombre y número de cuenta visibles.</span>
+          </div>
+          <input type="file" id="file-cert" accept="image/*,application/pdf" capture="environment" aria-hidden="true" style="display:none">
+          <div class="cert-slot" id="cert-slot" role="button" tabindex="0" aria-label="Adjuntar certificado bancario">
+            <img src="assets/icon-upload.svg" alt="" width="36" height="36" aria-hidden="true">
+            <p class="cert-slot-label">Toca para adjuntar o fotografiar</p>
+            <p class="cert-slot-sub">JPG, PNG o PDF · Máx. 10 MB</p>
+          </div>
+          <div class="cert-done hidden" id="cert-done" aria-live="polite">
+            <img src="assets/success-check.svg" alt="Archivo cargado" width="30" height="30">
+            <div>
+              <p class="cert-done-name" id="cert-file-name">certificado.pdf</p>
+              <button class="link-btn" id="cert-remove" type="button">Cambiar archivo</button>
+            </div>
+          </div>
+          <p class="field-hint" id="cert-hint" aria-live="polite">Documento no adjunto aún</p>
+        </div>
+
+      </div><!-- /seccion-dinero -->
+
+      <!-- SECCIÓN B: Bono -->
+      <div id="seccion-bono" class="hidden">
+        <div class="card info-card-bono">
+          <h2 class="card-hd">
+            <span class="card-hd-icon" style="background:#FEF8EC" aria-hidden="true">
+              <img src="assets/icon-ticket.svg" alt="" width="14" height="14">
+            </span>
+            Tu bono virtual
+          </h2>
+          <div class="bono-info-msg">
+            <div class="bono-info-icon" aria-hidden="true">🎟️</div>
+            <div>
+              <p class="bono-info-title">¡Recibirás tu bono en tu correo electrónico!</p>
+              <p class="bono-info-sub">Una vez procesada tu solicitud, te enviaremos tu <strong>bono virtual al correo registrado</strong> para que lo redimas en nuestra tienda virtual.</p>
+              <a href="https://www.calzatodo.com.co" target="_blank" rel="noopener" class="bono-link">www.calzatodo.com.co</a>
+            </div>
+          </div>
+          <div class="bono-descuento-tag">
+            <img src="assets/icon-ticket.svg" alt="" width="14" height="14" aria-hidden="true">
+            <span>+20% de descuento adicional &nbsp;·&nbsp; <em>Aplica Términos y Condiciones</em></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- SECCIÓN C: Cambio por referencia -->
+      <div id="seccion-cambio" class="hidden">
+        <div class="card info-card-cambio">
+          <h2 class="card-hd">
+            <span class="card-hd-icon" style="background:#EEF2FC" aria-hidden="true">
+              <img src="assets/icon-user.svg" alt="" width="14" height="14">
+            </span>
+            Un asesor se comunicará contigo
+          </h2>
+          <div class="asesor-info-msg">
+            <div class="asesor-icon" aria-hidden="true">📞</div>
+            <div>
+              <p class="asesor-title">¡Te contactaremos para asesorarte!</p>
+              <p class="asesor-sub">Uno de nuestros asesores se comunicará contigo para ayudarte a encontrar la referencia perfecta y coordinar el cambio de tu producto.</p>
+            </div>
+          </div>
+          <div class="divider-light"></div>
+          <p class="referencia-label">¿Ya tienes alguna referencia en mente? <span class="opcional-badge">Opcional</span></p>
+          <div class="field-group">
+            <label class="field-label" for="inp-ref-texto">Describe el producto que deseas</label>
+            <input class="field-input" id="inp-ref-texto" type="text" placeholder="Ej: Tenis Throwing Obama talla 38 negro" autocomplete="off">
+          </div>
+          <div class="field-group" style="margin-bottom:0">
+            <label class="field-label">
+              Adjunta una imagen del producto
+              <span class="opcional-badge" style="margin-left:5px">Opcional</span>
+            </label>
+            <input type="file" id="file-ref-img" accept="image/*" capture="environment" aria-hidden="true" style="display:none">
+            <div class="ref-img-slot" id="ref-img-slot" role="button" tabindex="0" aria-label="Adjuntar imagen del producto de referencia">
+              <img src="assets/icon-camera.svg" alt="" width="20" height="20" aria-hidden="true">
+              <p class="ref-img-label">Toca para adjuntar o fotografiar</p>
+            </div>
+            <div class="cert-done hidden" id="ref-img-done" aria-live="polite">
+              <img src="assets/success-check.svg" alt="Imagen cargada" width="30" height="30">
+              <div>
+                <p class="cert-done-name" id="ref-img-name">imagen.jpg</p>
+                <button class="link-btn" id="ref-img-remove" type="button">Cambiar imagen</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Comentario -->
+      <div class="card">
+        <h2 class="card-hd">
+          <span class="card-hd-icon grey" aria-hidden="true">
+            <img src="assets/icon-ref.svg" alt="" width="13" height="13">
+          </span>
+          Comentario adicional
+          <span class="optional-tag">(opcional)</span>
+        </h2>
+        <textarea class="field-input textarea" id="inp-comentario" placeholder="Cuéntanos más sobre lo que pasó con tu pedido..." rows="3" aria-label="Comentario adicional sobre el problema"></textarea>
+      </div>
+
+      <button class="btn-primary" id="btn-paso3" type="button">
+        Revisar y confirmar
+        <img src="assets/icon-arrow-right.svg" alt="" width="16" height="16" aria-hidden="true">
+      </button>
+      <button class="btn-secondary" id="btn-back-1" type="button">
+        <img src="assets/icon-arrow-left.svg" alt="" width="14" height="14" aria-hidden="true">
+        Volver
+      </button>
+    </section>
+
+    <!-- ════ PASO 3: CONFIRMAR ════ -->
+    <section class="step-panel" id="panel-3" aria-labelledby="title-3">
+
+      <div class="page-header">
+        <p class="pg-eyebrow">Paso 3 de 3</p>
+        <h1 class="pg-title" id="title-3">Confirma tu<br>solicitud</h1>
+        <p class="pg-sub">Revisa que todo esté correcto antes de enviar.</p>
+      </div>
+
+      <nav class="steps" aria-label="Progreso">
+        <div class="st done">
+          <div class="st-c" aria-label="Completado"><img src="assets/icon-check-white.svg" alt="✓" width="10" height="10"></div>
+          <span class="st-l">Pedido y<br>motivo</span>
+        </div>
+        <div class="st done">
+          <div class="st-c" aria-label="Completado"><img src="assets/icon-check-white.svg" alt="✓" width="10" height="10"></div>
+          <span class="st-l">Datos y<br>documentos</span>
+        </div>
+        <div class="st active" aria-current="step">
+          <div class="st-c">3</div>
+          <span class="st-l">Confirmar<br>y enviar</span>
+        </div>
+      </nav>
+
+      <div class="card">
+        <h2 class="card-hd">
+          <span class="card-hd-icon red" aria-hidden="true">
+            <img src="assets/icon-check.svg" alt="" width="13" height="13">
+          </span>
+          Resumen de tu solicitud
+        </h2>
+        <table class="resumen-table" aria-label="Resumen de la solicitud de devolución">
+          <tbody>
+            <tr><td>Número de pedido</td><td id="res-pedido">—</td></tr>
+            <tr><td>Producto</td><td id="res-producto">—</td></tr>
+            <tr><td>Motivo</td><td id="res-motivo">—</td></tr>
+            <tr><td>Resolución solicitada</td><td id="res-resolucion">—</td></tr>
+            <tr id="tr-medio"><td>Medio de pago</td><td id="res-medio">—</td></tr>
+            <tr id="tr-banco"><td>Banco destino</td><td id="res-banco">—</td></tr>
+            <tr id="tr-cuenta"><td>Número de cuenta</td><td id="res-cuenta" class="cuenta-mask">—</td></tr>
+            <tr id="tr-doc"><td>Documento</td><td id="res-doc">—</td></tr>
+          </tbody>
+        </table>
+        <div class="resumen-total">
+          <span>Valor a devolver</span>
+          <strong id="res-valor">$181.930</strong>
+        </div>
+      </div>
+
+      <!-- Renuncia a reclamos -->
+      <div class="renuncia-box" id="renuncia-box" role="note">
+        <img src="assets/icon-info.svg" alt="" width="16" height="16" aria-hidden="true" style="flex-shrink:0;margin-top:2px">
+        <p>Con la anterior autorización <strong>renuncio a hacer algún reclamo adicional</strong> relacionado con este pedido una vez se haya procesado la devolución.</p>
+      </div>
+
+      <div class="aviso-legal" role="note">
+        <strong>⚖️ Tu derecho como consumidor</strong>
+        Según la Ley 1480 de 2011 (art. 47) y la Ley 2439 de 2024, tienes derecho a respuesta en máximo <strong>15 días calendario</strong> desde esta solicitud.
+      </div>
+
+      <div class="terms-box">
+        <button class="term-check" id="term-check" type="button" role="checkbox" aria-checked="false" aria-label="Aceptar políticas de devolución y renuncia a reclamos adicionales"></button>
+        <p class="term-txt">Confirmo que los datos son correctos y acepto las <a href="#" class="term-link">políticas de devolución</a> de Calzatodo S.A., incluyendo la renuncia a reclamos adicionales una vez procesada la devolución.</p>
+      </div>
+
+      <button class="btn-primary" id="btn-enviar" type="button" disabled aria-disabled="true">
+        Enviar solicitud
+        <img src="assets/icon-send.svg" alt="" width="16" height="16" aria-hidden="true">
+      </button>
+      <button class="btn-secondary" id="btn-back-2" type="button">
+        <img src="assets/icon-arrow-left.svg" alt="" width="14" height="14" aria-hidden="true">
+        Volver
+      </button>
+    </section>
+
+    <!-- ════ PASO 4: ÉXITO ════ -->
+    <section class="step-panel" id="panel-4" aria-labelledby="title-4">
+      <div class="card success-card">
+        <div class="success-icon-wrap" aria-hidden="true">
+          <img src="assets/success-check.svg" alt="" width="48" height="48">
+        </div>
+        <h1 class="success-title" id="title-4">¡Solicitud enviada<br>con éxito!</h1>
+        <p class="success-sub">Hemos recibido tu solicitud. Nos pondremos en contacto contigo para confirmar el proceso.</p>
+
+        <div class="radicado-box">
+          <p class="radicado-label">Número de radicado</p>
+          <p class="radicado-num" id="radicado-num" aria-live="polite">DEV-2026-00000</p>
+        </div>
+
+        <div class="success-resol-msg" id="success-msg" role="status" aria-live="polite">
+          <img src="assets/icon-info.svg" alt="" width="18" height="18" aria-hidden="true">
+          <p id="success-msg-text">El equipo de postventa de Calzatodo procesará tu solicitud y te notificará.</p>
+        </div>
+
+        <div class="whatsapp-cta">
+          <img src="assets/icon-whatsapp.svg" alt="WhatsApp" width="20" height="20">
+          <p>¿Tienes dudas? Escríbenos a<br>
+            <a href="https://wa.me/573108995315" class="wsp-link" target="_blank" rel="noopener">WhatsApp +57 310 899 5315</a><br>
+            mencionando tu radicado <strong id="radicado-ref">DEV-2026-00000</strong>
+          </p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Toast notification -->
+  <div class="toast" id="toast" role="alert" aria-live="assertive" aria-atomic="true"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

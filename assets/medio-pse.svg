@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 44 44">
+  <rect width="44" height="44" rx="10" fill="#E8F4FD"/>
+  <rect x="8" y="14" width="28" height="18" rx="3" fill="none" stroke="#0066CC" stroke-width="2"/>
+  <line x1="8" y1="20" x2="36" y2="20" stroke="#0066CC" stroke-width="2"/>
+  <text x="22" y="31" font-family="Arial" font-size="7" font-weight="bold" fill="#0066CC" text-anchor="middle">PSE</text>
+</svg>
